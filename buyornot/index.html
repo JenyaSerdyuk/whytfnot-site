@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buy or Not · help me decide</title>
+<meta name="description" content="Buy or not? Vote in one tap and help a friend decide">
+<meta property="og:title" content="Buy or not? Help me decide">
+<meta property="og:description" content="Vote in one tap. No app needed">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:#111;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:18px 20px 40px;min-height:100vh;position:relative}
+.edge{position:fixed;top:120px;bottom:120px;width:6px;z-index:2}
+.edge.l{left:0;border-radius:0 6px 6px 0;background:linear-gradient(180deg,#FF4D6D,#C9002B);box-shadow:0 0 14px rgba(255,59,92,.45)}
+.edge.r{right:0;border-radius:6px 0 0 6px;background:linear-gradient(180deg,#5C86FF,#1C3FC8);box-shadow:0 0 14px rgba(77,124,255,.45)}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:22px}
+.logo span{color:#9A9AA3;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center}
+.who{font-size:14px;color:#6B6B76;font-weight:600}
+.card{margin-top:16px;border-radius:24px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.16);position:relative;background:#F4F4F7}
+.photos{display:flex;gap:3px;height:min(64vh,560px)}
+.photos .ph{flex:1;position:relative;cursor:pointer}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.letter{position:absolute;left:10px;bottom:10px;width:32px;height:32px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:13px}
+.ph.mine .letter{background:#4D7CFF;color:#fff}
+.pct{position:absolute;inset:0;background:rgba(0,0,0,.32);display:none;align-items:center;justify-content:center;color:#fff;font-family:Unbounded,sans-serif;font-weight:800;font-size:30px}
+.voted .pct{display:flex}
+.cap{position:absolute;left:0;right:0;bottom:14%;padding:8px 14px;background:rgba(0,0,0,.45);color:#fff;font-weight:700;font-size:16px;line-height:21px;text-align:center}
+.count{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.45);color:#fff;font-weight:800;font-size:12px}
+.q{margin-top:18px;text-align:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:18px}
+.btns{display:flex;gap:14px;justify-content:center;margin-top:14px}
+.vb{height:64px;min-width:140px;padding:0 28px;border:0;border-radius:32px;color:#fff;font-family:Unbounded,sans-serif;font-weight:800;font-size:19px;cursor:pointer;transition:transform .1s}
+.vb:active{transform:scale(.96)}
+.not{background:linear-gradient(180deg,#FF4D6D,#C9002B);box-shadow:0 10px 24px rgba(255,59,92,.45)}
+.buy{background:linear-gradient(180deg,#5C86FF,#1C3FC8);box-shadow:0 10px 24px rgba(77,124,255,.45)}
+.bars{display:none;flex-direction:column;gap:8px;margin-top:16px}
+.voted .bars{display:flex}
+.voted .btns,.voted .q{display:none}
+.bar{display:flex;align-items:center;gap:10px}
+.bar b{width:44px;font-family:Unbounded,sans-serif;font-size:13px}
+.track{flex:1;height:24px;border-radius:10px;background:#EEEEF3;overflow:hidden}
+.fill{height:100%;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar i{width:44px;text-align:right;font-style:normal;font-weight:800;font-size:15px}
+.thanks{display:none;margin-top:14px;text-align:center;font-weight:800;font-size:15px;color:#2F5BE0}
+.voted .thanks{display:block}
+.cta{margin-top:22px;padding:18px;border-radius:22px;background:#E8EEFF;text-align:center}
+.cta h2{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;line-height:1.2}
+.cta p{margin-top:8px;font-size:15px;line-height:1.4;color:#6B6B76}
+.get{display:flex;align-items:center;justify-content:center;margin-top:14px;height:56px;border-radius:28px;background:linear-gradient(180deg,#3A3A42,#0B0B0E);box-shadow:0 10px 24px rgba(0,0,0,.28);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.msg{margin-top:80px;text-align:center;color:#6B6B76;font-size:16px;line-height:1.5}
+.ended{margin-top:14px;text-align:center;font-weight:700;color:#6B6B76}
+</style>
+</head>
+<body>
+<div class="edge l"></div><div class="edge r"></div>
+<div class="wrap" id="app">
+  <div class="top"><div class="logo">BUY <span>or</span> NOT</div><div class="who" id="who"></div></div>
+  <div class="msg" id="msg">Loading…</div>
+</div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const sb = createClient('https://jklhibslgxbpjluktmgu.supabase.co', 'sb_publishable_7NLXmxA-dOQE3hBBkXJPEA_YTTHkEi4', { auth: { storageKey: 'buyornot.web' } });
+const APP = 'https://apps.apple.com/app/id6842264235';
+const L = ['A', 'B', 'C'];
+const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const app = document.getElementById('app'), msg = document.getElementById('msg');
+const id = new URLSearchParams(location.search).get('l');
+const country = ((navigator.language || '').split('-')[1] || '').toUpperCase().slice(0, 2) || null;
+const shares = (l) => { const c = l.counts || [], t = c.reduce((a, b) => a + b, 0) || 1; return c.map((x) => Math.round((100 * x) / t)); };
+const total = (l) => (l.counts || []).reduce((a, b) => a + b, 0);
+
+const cta = () => $(`<div class="cta"><h2>Can't decide what to buy?</h2><p>Snap your look in the fitting room. People from all over the world help you in 2 minutes</p><a class="get" href="${APP}">Get Buy or Not</a></div>`);
+
+async function start() {
+  if (!/^[0-9a-f-]{36}$/i.test(id || '')) { msg.textContent = 'This link is not complete'; app.append(cta()); return; }
+  try {
+    const { data } = await sb.auth.getSession();
+    if (!data.session) { const r = await sb.auth.signInAnonymously(); if (r.error) throw r.error; }
+    await sb.rpc('bon_me', { p_country: country });
+    const { data: look, error } = await sb.rpc('bon_look', { p_id: id });
+    if (error) throw error;
+    if (!look) { msg.textContent = 'This look is no longer here'; app.append(cta()); return; }
+    show(look);
+  } catch (e) { msg.textContent = 'Could not open the look. Check the internet and try again'; }
+}
+
+function show(l) {
+  msg.remove();
+  document.getElementById('who').textContent = l.author ? '@' + l.author.name : '';
+  const single = l.kind === 'single';
+  const open = Date.parse(l.ends_at) > Date.now() && l.my_vote == null && !l.mine;
+  const box = $(`<div></div>`);
+  const card = $(`<div class="card"><div class="photos"></div><div class="count"></div></div>`);
+  const photos = card.querySelector('.photos');
+  l.photos.forEach((u, i) => {
+    const ph = $(`<div class="ph"><img alt="Look ${single ? '' : L[i]}" src="${esc(u)}">${single ? '' : `<div class="letter">${L[i]}</div><div class="pct"></div>`}</div>`);
+    if (!single) ph.onclick = () => open && !box.classList.contains('voted') && vote(i);
+    photos.append(ph);
+  });
+  if (l.caption) card.append($(`<div class="cap">${esc(l.caption)}</div>`));
+  box.append(card);
+  box.append($(`<div class="q">${single ? 'Buy or not?' : 'Tap the one to buy'}</div>`));
+  if (single) {
+    const b = $(`<div class="btns"><button class="vb not">NOT</button><button class="vb buy">BUY</button></div>`);
+    b.children[0].onclick = () => vote(0); b.children[1].onclick = () => vote(1);
+    box.append(b);
+  }
+  const bars = $(`<div class="bars"></div>`);
+  const rows = single ? [[1, 'BUY', 'linear-gradient(90deg,#5C86FF,#1C3FC8)'], [0, 'NOT', 'linear-gradient(90deg,#FF4D6D,#C9002B)']]
+    : l.photos.map((_, i) => [i, L[i], ['linear-gradient(90deg,#5C86FF,#1C3FC8)', 'linear-gradient(90deg,#FF4D6D,#C9002B)', 'linear-gradient(90deg,#B794FF,#6D3FE0)'][i]]);
+  rows.forEach(([k, name, g]) => bars.append($(`<div class="bar" data-k="${k}"><b>${name}</b><div class="track"><div class="fill" style="background:${g}"></div></div><i></i></div>`)));
+  box.append(bars);
+  box.append($(`<div class="thanks">💙 Thanks! You helped @${esc(l.author ? l.author.name : '')} decide</div>`));
+  app.append(box);
+  app.append(cta());
+
+  const paint = (look) => {
+    const p = shares(look);
+    card.querySelector('.count').textContent = total(look) + ' votes';
+    bars.querySelectorAll('.bar').forEach((r) => { const k = +r.dataset.k; r.querySelector('.fill').style.width = p[k] + '%'; r.querySelector('i').textContent = p[k] + '%'; });
+    photos.querySelectorAll('.pct').forEach((el, i) => { el.textContent = p[i] + '%'; });
+  };
+  paint(l);
+  if (!open) {
+    box.classList.add('voted');
+    box.querySelector('.thanks').style.display = l.my_vote != null ? 'block' : 'none';
+    if (l.my_vote == null) box.append($(`<div class="ended">${l.mine ? 'This is your look' : 'Voting has ended'}</div>`));
+    return;
+  }
+  async function vote(choice) {
+    if (box.classList.contains('voted')) return;
+    l.counts = l.counts.map((x, i) => x + (i === choice ? 1 : 0));
+    box.classList.add('voted');
+    if (!single) photos.children[choice].classList.add('mine');
+    paint(l);
+    try { const { data } = await sb.rpc('bon_vote', { p_id: l.id, p_choice: choice, p_country: country }); if (data && data.counts) { l.counts = data.counts; paint(l); } } catch (e) { /* the vote shows anyway */ }
+  }
+}
+start();
+</script>
+</body>
+</html>
