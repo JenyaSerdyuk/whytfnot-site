@@ -1,4 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+.live-products{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.live-products a,.product-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:30px;color:inherit;text-decoration:none;font-size:15px;line-height:1.25}
+.live-products a:focus-visible,.product-link:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pm-x{min-width:44px;min-height:44px}
+.pm-nav button{min-height:44px;overflow-wrap:anywhere}
+@media(max-width:480px){.live-products a{flex:1 1 100px;padding:0 6px;font-size:14px}.pm-nav{flex-wrap:wrap;gap:4px}.pm-nav button{flex:1 1 104px}}
+</style></head><body>
 <title>WHY TF NOT · Startup studio</title>
 <meta name="description" content="WHY TF NOT is a startup studio that makes unusual physical products with AI that make life statistically better.">
 <meta property="og:title" content="WHY TF NOT · Startup studio">
@@ -465,6 +472,10 @@ section.ed+section.ed{padding-top:0}
       <div class="head"><h2>Three lines of three</h2></div>
       <div class="copy">
         <p>The first line is live now. The next two open in 2027.</p>
+        <nav class="live-products" aria-label="Product sites">
+          <a href="https://time.whytfnot.studio/">Time Keeper ↗</a>
+          <a href="https://innerear.ai/en/">Inner Ear ↗</a>
+        </nav>
         <div class="cubes" id="cubes" style="margin-top:20px"></div>
         <ol class="tline in-products" aria-label="Timeline">
           <li><span class="q">Q2 2026</span><span class="t">Start</span></li>
@@ -656,7 +667,7 @@ function render(i){
   pm.classList.toggle('no-media',!items.length);
   pmThumbs.innerHTML=items.length>1?items.map((it,k)=>`<button type="button" aria-label="${it.v?'Video':'Photo '+(k+1)}" aria-pressed="false">${it.v?`<img src="img/${it.v}-poster.webp" alt=""><i class="pm-play" aria-hidden="true"></i>`:`<img class="${FIT.includes(it.src)?'fit':''}" src="img/${it.src}.webp" alt="">`}${it.cap?`<span>${it.cap}</span>`:''}</button>`).join(''):'';
   const pos=ORDER.indexOf(i),prev=ORDER[(pos-1+ORDER.length)%ORDER.length],next=ORDER[(pos+1)%ORDER.length];
-  pmText.innerHTML=`<span class="k">0${i+1} · Line 0${r+1} · ${WHEN[r]}</span><h3 id="pm-t">${p.t}</h3><div class="pm-body">${p.body}</div>
+  pmText.innerHTML=`<span class="k">0${i+1} · Line 0${r+1} · ${WHEN[r]}</span><h3 id="pm-t">${p.t}</h3><div class="pm-body">${p.body}${i===0?'<p><a class="product-link" href="https://time.whytfnot.studio/">Explore Time Keeper ↗</a></p>':""}</div>
     <div class="pm-nav"><button type="button" data-go="${prev}">← ${ALL[prev].t}</button><button type="button" data-go="${next}">${ALL[next].t} →</button></div>`;
   if(items.length)setMain(0);else pmMain.replaceChildren();
   pmBox.scrollTop=0;pmText.scrollTop=0;
@@ -695,12 +706,13 @@ addEventListener('keydown',e=>{
   if(lb.classList.contains('on')){if(e.key==='Escape'){lb.classList.remove('on');e.stopImmediatePropagation()}return}
   if(e.key==='Escape'){e.preventDefault();closePM()}
   else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const pos=ORDER.indexOf(curP),d=e.key==='ArrowRight'?1:-1;e.preventDefault();openPM(ORDER[(pos+d+ORDER.length)%ORDER.length])}
-  else if(e.key==='Tab'){const f=[...pm.querySelectorAll('button')].filter(b=>b.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+  else if(e.key==='Tab'){const f=[...pm.querySelectorAll('button,a[href]')].filter(b=>b.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
 },true);
+pmBox.addEventListener('touchcancel',()=>{pmBox.style.transition='';pmBox.style.transform='';},{passive:true});
 /* phone: pull the sheet down from the top to close */
-{let y0=null;pmBox.addEventListener('touchstart',e=>{y0=pmBox.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
- pmBox.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(d>0&&pmBox.scrollTop<=0){pmBox.style.transform=`translateY(${d}px)`;pmBox.style.transition='none'}},{passive:true});
+{let y0=null;pmBox.addEventListener('touchcancel',()=>{y0=null},{passive:true});pmBox.addEventListener('touchstart',e=>{y0=e.touches.length===1&&pmBox.scrollTop<=0&&!e.target.closest('button,a')?e.touches[0].clientY:null},{passive:true});
+ pmBox.addEventListener('touchmove',e=>{if(y0==null||e.touches.length!==1)return;const d=e.touches[0].clientY-y0;if(d>0&&pmBox.scrollTop<=0){pmBox.style.transform=`translateY(${d}px)`;pmBox.style.transition='none'}},{passive:true});
  pmBox.addEventListener('touchend',e=>{if(y0==null)return;const d=e.changedTouches[0].clientY-y0;pmBox.style.transition='';pmBox.style.transform='';y0=null;if(d>90)closePM()},{passive:true});}
 
 /* lightbox: full-size photo from the window */
