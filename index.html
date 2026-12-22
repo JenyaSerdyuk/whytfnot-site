@@ -107,7 +107,7 @@ main{padding-block:clamp(32px,4vw,64px) 0}
 section.ed+section.ed .wrap{border-top:1px solid rgba(10,10,10,.08);padding-top:clamp(28px,3.4vw,48px)}
 section.ed+section.ed{padding-top:0}
 .ed .wrap{max-width:1176px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-@media (min-width:860px){.ed .wrap{display:grid;grid-template-columns:.82fr 1.18fr;column-gap:84px;row-gap:0;align-items:center}.ed .copy{padding-top:0}}
+@media (min-width:860px){.ed .wrap{display:grid;grid-template-columns:.82fr 1.18fr;column-gap:84px;row-gap:0;align-items:start}.ed .copy{padding-top:0}}
 .ed .head{display:block;margin:0}
 .ed h2{font-family:var(--sans);font-size:clamp(26px,3.4vw,46px);line-height:1.06;letter-spacing:-.02em;font-weight:400;margin:0;max-width:16ch;color:#0a0a0a}
 .ed .copy{min-width:0}
@@ -159,7 +159,7 @@ section.ed+section.ed{padding-top:0}
 .cube.tbd .nm{position:absolute;left:10px;right:10px;bottom:10px;font-size:clamp(12px,1vw,14px);line-height:1.2;color:var(--ink)}
 .cube.has-img{border:0}
 .cube.has-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cube.has-img>img[src*='vm-camera']{object-fit:contain;padding:6% 6% 26%;background:#efeeec}
+.cube.has-img>img[src*='vm-camera']{object-fit:contain;padding:6% 6% 26%;background:#eae8e7}
 .cube.has-img .nm{left:0;right:0;bottom:0;padding:22px 10px 8px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
 .cube.has-img .n{color:rgba(255,255,255,.75)}
 .cube.has-img .plus{color:#fff}
@@ -200,17 +200,19 @@ section.ed+section.ed{padding-top:0}
 .pm-thumbs button{all:unset;cursor:pointer;position:relative;width:64px;aspect-ratio:1/1;background:#fff;outline:1px solid transparent;opacity:.6;transition:opacity .2s}
 .pm-thumbs button[aria-pressed="true"]{opacity:1;outline:1.5px solid var(--ink);outline-offset:2px}
 .pm-thumbs img{width:100%;height:100%;object-fit:cover;display:block}.pm-thumbs img.fit{object-fit:contain;padding:8%}
-.pm-thumbs span{position:absolute;left:3px;bottom:2px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.8)}
+.pm-thumbs span{position:absolute;left:3px;bottom:2px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(10,10,10,.7);padding:1px 4px}
 .pm-play{position:absolute;left:50%;top:50%;margin:-9px 0 0 -6px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
 .pm-text{overflow-y:auto;overscroll-behavior:contain;padding:36px 36px 28px;display:flex;flex-direction:column;gap:10px;font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--text);min-height:0}
 .pm-text .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .pm-text h3{font-family:var(--sans);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.015em;color:var(--ink);margin:0 0 6px;padding-right:36px}
-.pm-body{display:flex;flex-direction:column;gap:10px}.pm-body p{margin:0}.pm-body ul{margin:0;padding-left:1.1em}
+.pm-body{display:flex;flex-direction:column;gap:10px;padding-bottom:18px}.pm-body p{margin:0}.pm-body ul{margin:0;padding-left:1.1em}
 .pm-body .k{margin-top:6px}
 .pm-nav{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line)}
 .pm-nav button{all:unset;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 0;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pm-nav button:hover{color:var(--ink)}
 #lb{z-index:200}
+@media (min-width:760px){.pm-box{grid-template-rows:minmax(0,1fr)}}
+@media (min-width:760px) and (max-height:560px){.pm{padding-block:12px}.pm-box{max-height:calc(100svh - 24px)}.pm-main{aspect-ratio:auto}.pm-thumbs button{width:52px}.pm-text{padding:22px 28px 16px}}
 /* phone: a sheet from the bottom, photo on top, text below, the whole sheet scrolls */
 @media (max-width:759px){
   .pm{place-items:end stretch;padding:0;padding-top:max(36px,env(safe-area-inset-top,0px))}
@@ -226,7 +228,6 @@ section.ed+section.ed{padding-top:0}
 @media (prefers-reduced-motion:reduce){.pm-bg,.pm-box{transition:none!important}}
 
 /* investment: collapsible block */
-@media (min-width:860px){#investment .wrap{align-items:start}}
 #investment .head{grid-column:1/-1}
 #investment h2{max-width:none}
 .acc{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;-webkit-tap-highlight-color:transparent}
@@ -264,7 +265,7 @@ section.ed+section.ed{padding-top:0}
 @media (min-width:760px){#invest-line .say span{white-space:nowrap}}
 
 /* audit fixes */
-@media (max-width:859px){.ed .copy p{text-align:left}}
+@media (max-width:859px){.ed .copy p{text-align:left;text-wrap:pretty}}
 @media (pointer:coarse){
   .nav a,.copybtn,.half .meta a{position:relative}
   .nav a::after,.copybtn::after,.half .meta a::after{content:"";position:absolute;inset:-14px -10px}
@@ -286,6 +287,8 @@ section.ed+section.ed{padding-top:0}
 .stage .go{color:#fbfbf9}
 .go:hover,.half .meta a:hover{text-decoration:underline;text-underline-offset:5px}
 
+.vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 /* two main products */
 .live-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
 .lp{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
@@ -301,10 +304,14 @@ section.ed+section.ed{padding-top:0}
 .ed .grid-note{margin-bottom:20px}
 .cubes .cube button:focus-visible{outline:2px solid var(--paper);outline-offset:-5px;box-shadow:inset 0 0 0 3px var(--ink)}
 .cubes{max-width:none}
-@media (min-width:860px){#products .wrap,#more .wrap{align-items:start}}
 @media (max-width:340px){.cube .nm{font-size:9.5px!important}}
 #invest-line .say a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 #contact .copy p.s{text-align:left}
+
+/* the white camera: its number and plus are dark, its background is one tone */
+.cube[data-i="1"] .n{color:var(--mute)}
+.cube[data-i="1"] .plus{color:var(--ink)}
+.pm-main.fit{background:#eae8e7}
 
 /* controls: final sizes, after the all:unset resets above */
 .pm-x{width:44px;height:44px}
@@ -342,6 +349,7 @@ html:not(.motion) #cur{display:none}
 
 <!-- INTRO -->
 <header class="split" id="top">
+  <h1 class="vh">WHY TF NOT</h1>
   <div class="stick">
     <div class="stage">
       <p class="main">A startup studio focused on <em><span id="egg">unusual</span> products</em> that make life statistically&nbsp;better</p>
@@ -350,7 +358,7 @@ html:not(.motion) #cur{display:none}
     </div>
     <div class="half l" id="hl">
       <div class="top"><span class="cap">Startup studio</span></div>
-      <h1 class="wordmark" aria-label="WHY TF NOT">WHY TF NOT</h1>
+      <div class="wordmark" aria-hidden="true">WHY TF NOT</div>
       <a class="go" href="#products">Explore products ↓</a>
     </div>
     <div class="half r" id="hr" aria-hidden="true">
@@ -369,7 +377,6 @@ html:not(.motion) #cur{display:none}
       <div class="copy">
         <p>Create viral physical products that people want to use every day, using creative approaches and finding new niches.</p>
         <p>Physical products combined with AI. A US company, built for an international audience.</p>
-        <p>We use pre-orders to test demand and decide how many units to make in the first batch.</p>
         <p>We want to put something of our own into what we believe matters in life and what inspires us.</p>
       </div>
     </div>
@@ -398,13 +405,13 @@ html:not(.motion) #cur{display:none}
       <div class="head"><h2>Products</h2></div>
       <div class="copy live-products">
         <article class="lp">
-          <img src="img/ie-recorder.webp" width="560" height="560" alt="Inner Ear recorder on the back of a phone" decoding="async">
+          <img src="img/ie-recorder.webp" width="560" height="560" alt="Inner Ear recorder on the back of a phone" decoding="sync">
           <h3>Inner Ear</h3>
           <p>An AI voice recorder that turns conversations into notes</p>
           <a class="product-link" href="https://innerear.ai/en/">Explore Inner Ear ↗</a>
         </article>
         <article class="lp">
-          <img src="img/tk-keychain-sq.webp" width="640" height="640" alt="Time Keeper keychain with a glowing seconds counter" decoding="async">
+          <img src="img/tk-keychain-sq.webp" srcset="img/tk-keychain-sq.webp 640w, img/tk-keychain-sq2.webp 1000w" sizes="(max-width:559px) calc(100vw - 32px), (max-width:859px) 46vw, 310px" width="640" height="640" alt="Time Keeper keychain with a glowing seconds counter" decoding="sync">
           <h3>Time Keeper</h3>
           <p>A pocket-sized counter that tracks the seconds since a moment you choose</p>
           <a class="product-link" href="https://time.whytfnot.studio/">Explore Time Keeper ↗</a>
@@ -417,7 +424,7 @@ html:not(.motion) #cur{display:none}
     <div class="wrap">
       <div class="head"><h2>More projects</h2></div>
       <div class="copy">
-        <p class="grid-note">In development</p>
+        <p class="grid-note">The first three are open, the rest come later</p>
         <div class="cubes" id="cubes"></div>
         <ol class="tline in-products" aria-label="Timeline">
           <li><span class="q">Q2 2026</span><span class="t">Start</span></li>
@@ -456,7 +463,7 @@ html:not(.motion) #cur{display:none}
           <li><span class="n">02</span><span>Every project must make people’s lives better</span></li>
           <li><span class="n">03</span><span>There is always a way to find a short path to the goal</span></li>
           <li><span class="n">04</span><span>If a product raises the question “why not?” when we discuss it, it should be made</span></li>
-          <li><span class="n">05</span><span>“Only he who attempts the absurd is capable of achieving the impossible” — Miguel de Unamuno</span></li>
+          <li><span class="n">05</span><span>“Only he who attempts the absurd is capable of achieving the impossible” —&nbsp;Miguel de Unamuno</span></li>
         </ol>
       </div>
     </div>
@@ -517,7 +524,7 @@ const intro=$('top'),hl=$('hl'),hr=$('hr'),outro=$('outro'),ol=$('ol'),orr=$('or
 const ALL=[
  {t:'Time Keeper',url:'https://time.whytfnot.studio/',img:'tk-painting',gallery:['tk-painting','tk-keychain'],body:`<p>Objects that count the seconds from the moment they are started. The start moment is recorded on the blockchain forever and stays yours for generations, so you can send your hello hundreds of years ahead.</p><span class="k">The goal</span><p>Increasing mindfulness.</p><span class="k">How to use it</span><ul><li>Give it to someone as a symbol of an important start: the birth of a child, a new chapter of life, quitting a bad habit.</li><li>Keep it as a personal art object for self-reflection and fighting procrastination.</li><li>Pass it down as a family heirloom.</li><li>Keep an endless life diary on the website, so your relatives can know you hundreds of years from now.</li></ul>`},
  {t:'Video Magnet',img:'vm-camera',gallery:['vm-camera','vm-hand'],body:`<p>A tiny digital device that plays your photos and videos on the fridge. A retro camera or a miniature art frame, with a magnetic mount and USB-C.</p><span class="k">The goal</span><p>Real dopamine in real life.</p><span class="k">How to use it</span><ul><li>Upload your whole trip to a digital magnet and collect your travels.</li><li>Give it to your relatives, so there’s one more thing to talk about over tea.</li></ul>`},
- {t:'Restaurant Pagers',img:'pager-after',gallery:['pager-before|Before','pager-after|After'],wide:1,body:`<span class="k">The goal</span><p>Increasing the efficiency of food service businesses.</p><span class="k">What it does</span><ul><li>Brings you customers and followers.</li><li>Increases the average check, profit, customer base and customer loyalty.</li><li>Shows reels with your promos and just funny videos.</li><li>Looks like a piece of art.</li><li>The system anticipates loss or theft.</li></ul><span class="k">Why</span><p>Because this device has needed an update for a long time.</p>`},
+ {t:'Restaurant Pagers',img:'pager-after',gallery:['pager-after|After','pager-before|Before'],wide:1,body:`<span class="k">The goal</span><p>Increasing the efficiency of food service businesses.</p><span class="k">What it does</span><ul><li>Brings you customers and followers.</li><li>Increases the average check, profit, customer base and customer loyalty.</li><li>Shows reels with your promos and just funny videos.</li><li>Looks like a piece of art.</li><li>The system anticipates loss or theft.</li></ul><span class="k">Why</span><p>Because this device has needed an update for a long time.</p>`},
  {t:'Video Painting',img:'vpaint',gallery:['vpaint'],wide:1,body:`<p>A digital painting that shows art by artists from all over the world. Filters from general art to rare works and educational pictures for kids, with settings to rotate different paintings at home. Top artists earn from donations, and their works can be bought right there.</p><span class="k">The goal</span><p>Real art in every home.</p><span class="k">How to use it</span><ul><li>Hang it at home and change the art with your mood.</li><li>Turn on educational art for your kids.</li><li>Support the artists you love and buy their works.</li></ul>`},
  {t:'AI Keychain',img:'aik-main-sq',gallery:['aik-main','aik-hand','ai-keychain'],body:`<p>A keychain that carries your AI copy, like a character from The Sims. It meets other keychains, interacts with them and lives its own life parallel to yours.</p><span class="k">The goal</span><p>A living AI companion that is always with you.</p><span class="k">How to use it</span><ul><li>Carry it with you and let your copy meet the copies of people around you.</li><li>Follow the life of your copy and see yourself from the side.</li><li>Give one to a friend, so your copies can meet too.</li></ul>`},
  {t:'Passport Wallet',img:'wallet-sq',gallery:['wallet-pink'],wide:1,body:`<p>A waterproof case for your passport and cash, with GPS and a hidden camera. If someone opens it without permission, it takes their photo, sends it to you and announces in the local language that the wallet should be returned for a reward.</p><span class="k">The goal</span><p>Documents that don’t sink, get lost or get stolen.</p><span class="k">How to use it</span><ul><li>Travel without fear for your documents.</li><li>Find it on the map if it’s lost.</li></ul>`},
@@ -569,7 +576,7 @@ function render(i){
   items=[];if(p.video)items.push({v:p.video});
   (p.gallery||(p.img?[p.img]:[])).forEach(g=>{const [src,cap]=g.split('|');items.push({src,cap,alt:p.t+(cap?' '+cap.toLowerCase():'')})});
   pm.classList.toggle('no-media',!items.length);
-  pmThumbs.innerHTML=items.length>1?items.map((it,k)=>`<button type="button" aria-label="${it.v?'Video':'Photo '+(k+1)}" aria-pressed="false">${it.v?`<img src="img/${it.v}-poster.webp" alt=""><i class="pm-play" aria-hidden="true"></i>`:`<img class="${FIT.includes(it.src)?'fit':''}" src="img/${it.src}.webp" alt="">`}${it.cap?`<span>${it.cap}</span>`:''}</button>`).join(''):'';
+  pmThumbs.innerHTML=items.length>1?items.map((it,k)=>`<button type="button" aria-label="${it.v?'Video':'Photo '+(k+1)}${it.cap?' '+it.cap:''}" aria-pressed="false">${it.v?`<img src="img/${it.v}-poster.webp" alt=""><i class="pm-play" aria-hidden="true"></i>`:`<img class="${FIT.includes(it.src)?'fit':''}" src="img/${it.src}.webp" alt="">`}${it.cap?`<span>${it.cap}</span>`:''}</button>`).join(''):'';
   const pos=ORDER.indexOf(i),prev=ORDER[(pos-1+ORDER.length)%ORDER.length],next=ORDER[(pos+1)%ORDER.length];
   pmText.innerHTML=`<span class="k">0${i+1} · Line 0${r+1}</span><h3 id="pm-t">${p.t}</h3>${p.url?`<a class="product-link pm-link" href="${p.url}">Explore ${p.t} ↗</a>`:''}<div class="pm-body">${p.body}</div>
     <div class="pm-nav"><button type="button" data-go="${prev}">← ${ALL[prev].t}</button><button type="button" data-go="${next}">${ALL[next].t} →</button></div>`;
@@ -643,7 +650,7 @@ function tidy(root){(root||document).querySelectorAll('.ed .copy p:not(.mailrow)
   if(el.dataset.tied)return;el.dataset.tied='1';
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null;while(w.nextNode()){if(w.currentNode.nodeValue.trim())last=w.currentNode}
   if(!last)return;let v=last.nodeValue.replace(/\s+$/,'');if(/[^.]\.$/.test(v)){v=v.slice(0,-1);last.nodeValue=v}const k=v.lastIndexOf(' ');
-  if(k>0&&!el.matches('.t'))last.nodeValue=v.slice(0,k)+' '+v.slice(k+1)+last.nodeValue.slice(v.length);});}
+  if(k>0&&!el.matches('.t,.ed .copy p'))last.nodeValue=v.slice(0,k)+' '+v.slice(k+1)+last.nodeValue.slice(v.length);});}
 const runTidy=()=>requestAnimationFrame(()=>tidy());
 runTidy();if(document.fonts)document.fonts.ready.then(runTidy);setTimeout(runTidy,1200);
 
