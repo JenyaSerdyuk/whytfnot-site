@@ -295,7 +295,8 @@ section.ed+section.ed{padding-top:0}
 .lp img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--tile);margin-bottom:18px}
 .ed .lp h3{font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.1;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px}
 .ed .copy .lp p{text-align:left;margin:0 0 18px}
-.product-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-family:var(--sans);font-size:15px;line-height:1.25;transition:background .25s,color .25s}
+.ar{width:.8em;height:.8em;fill:none;stroke:currentColor;stroke-width:1.2;vertical-align:-.04em}
+  .product-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-family:var(--sans);font-size:15px;line-height:1.25;transition:background .25s,color .25s}
 .lp .product-link{margin-top:auto}
 .pm-link{align-self:flex-start;margin-bottom:8px}
 @media (hover:hover){.product-link:hover{background:var(--paper);color:var(--ink)}}
@@ -422,13 +423,13 @@ html:not(.motion) #cur{display:none}
           <img src="img/ie-recorder.webp" width="560" height="560" alt="Inner Ear recorder on the back of a phone" decoding="sync">
           <h3>Inner Ear</h3>
           <p>An AI voice recorder that turns conversations into notes</p>
-          <a class="product-link" href="https://innerear.ai/en/">Explore Inner Ear ↗</a>
+          <a class="product-link" href="https://innerear.ai/en/">Explore Inner Ear <svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
         </article>
         <article class="lp">
           <img src="img/tk-keychain-sq.webp" srcset="img/tk-keychain-sq.webp 640w, img/tk-keychain-sq2.webp 1000w" sizes="(max-width:559px) calc(100vw - 32px), (max-width:859px) 46vw, 310px" width="640" height="640" alt="Time Keeper keychain with a glowing seconds counter" decoding="sync">
           <h3>Time Keeper</h3>
           <p>A pocket-sized counter that tracks the seconds since a moment you choose</p>
-          <a class="product-link" href="https://time.whytfnot.studio/">Explore Time Keeper ↗</a>
+          <a class="product-link" href="https://time.whytfnot.studio/">Explore Time Keeper <svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
         </article>
       </div>
     </div>
@@ -601,7 +602,7 @@ function render(i){
   pm.classList.toggle('no-media',!items.length);
   pmThumbs.innerHTML=items.length>1?items.map((it,k)=>`<button type="button" aria-label="${it.v?'Video':'Photo '+(k+1)}${it.cap?' '+it.cap:''}" aria-pressed="false">${it.v?`<img src="img/${it.v}-poster.webp" alt=""><i class="pm-play" aria-hidden="true"></i>`:`<img class="${FIT.includes(it.src)?'fit':''}" src="img/${it.src}.webp" alt="">`}${it.cap?`<span>${it.cap}</span>`:''}</button>`).join(''):'';
   const pos=ORDER.indexOf(i),prev=ORDER[(pos-1+ORDER.length)%ORDER.length],next=ORDER[(pos+1)%ORDER.length];
-  pmText.innerHTML=`<span class="k">0${i+1} · Line 0${r+1}</span><h3 id="pm-t">${p.t}</h3>${p.url?`<a class="product-link pm-link" href="${withUtm(p.url).replace(/&/g,'&amp;')}">Explore ${p.t} ↗</a>`:''}<div class="pm-body">${p.body}</div>
+  pmText.innerHTML=`<span class="k">0${i+1} · Line 0${r+1}</span><h3 id="pm-t">${p.t}</h3>${p.url?`<a class="product-link pm-link" href="${withUtm(p.url).replace(/&/g,'&amp;')}">Explore ${p.t} <svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>`:''}<div class="pm-body">${p.body}</div>
     <div class="pm-nav"><button type="button" data-go="${prev}">← ${ALL[prev].t}</button><button type="button" data-go="${next}">${ALL[next].t} →</button></div>`;
   if(items.length)setMain(0);else pmMain.replaceChildren();
   pmBox.scrollTop=0;pmText.scrollTop=0;
@@ -690,7 +691,7 @@ ckBar.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)r
 $('ck-open').addEventListener('click',()=>{ckBar.hidden=false;if(kbd)ckBar.querySelector('button').focus()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
-  if(a.matches('.product-link')&&h.startsWith('http'))track('product_click',{product:a.textContent.replace(/^Explore |\s*↗$/g,''),place:a.closest('#pm')?'more projects':'main'});
+  if(a.matches('.product-link')&&h.startsWith('http'))track('product_click',{product:a.textContent.replace(/^Explore /,'').trim(),place:a.closest('#pm')?'more projects':'main'});
   else if(h.startsWith('mailto:'))track('contact_click',{method:h.includes('subject')?'investor update':'email'});
   else if(h.startsWith('tel:'))track('contact_click',{method:'phone'});
   else if(a.matches('.copybtn'))track('contact_click',{method:'copy email'});
