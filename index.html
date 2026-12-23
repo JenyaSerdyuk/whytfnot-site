@@ -172,7 +172,10 @@ section.ed+section.ed{padding-top:0}
 .cube.secret .nm{position:absolute;left:8px;right:8px;bottom:8px;font-family:var(--mono);font-size:clamp(8px,.7vw,9.5px);letter-spacing:.1em;text-transform:uppercase;line-height:1.4;color:#fbfbf9;text-align:center}
 .cube.secret .n{color:#8b8b8b}
 #lb{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.92);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s;cursor:zoom-out}
+#lb[hidden]{display:none}
 #lb.on{opacity:1;pointer-events:auto}
+#lb-x{all:unset;box-sizing:border-box;position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(10,10,10,.6);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#lb-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #lb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 @media (prefers-reduced-motion:reduce){
   .wordmark .ch{animation:none}
@@ -300,6 +303,8 @@ section.ed+section.ed{padding-top:0}
 @media (max-width:559px){.live-products{grid-template-columns:1fr;gap:36px}.lp img{aspect-ratio:4/3}.lp .product-link{width:100%}}
 .ed .grid-note{margin-bottom:20px}
 .cubes .cube button:focus-visible{outline:2px solid var(--paper);outline-offset:-5px;box-shadow:inset 0 0 0 3px var(--ink)}
+.ed .upd{align-items:center;gap:10px 16px;margin-bottom:1.05em!important}
+.upd-mail{color:var(--ink);text-underline-offset:3px;user-select:all}
 .cubes{max-width:none}
 @media (max-width:340px){.cube .nm{font-size:9.5px!important}}
 #invest-line .say a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
@@ -451,7 +456,7 @@ html:not(.motion) #cur{display:none}
       <div class="acc-body" id="inv-body" role="region" aria-labelledby="inv-btn"><div class="copy">
         <p class="lead">Give us the right investor, and we’ll move the planet.</p>
         <p>We’re funding the first prototypes ourselves. If you’d like to follow our progress, ask for a studio update.</p>
-        <p><a class="product-link" href="mailto:hey@whytfnot.studio?subject=Studio%20updates">Request an update</a></p>
+        <p class="mailrow upd"><a class="product-link" href="mailto:hey@whytfnot.studio?subject=Studio%20updates">Request an update</a><a class="upd-mail" href="mailto:hey@whytfnot.studio?subject=Studio%20updates">hey@whytfnot.studio</a><button class="copybtn" type="button">Copy</button></p>
         <p>If you want to invest in us before everyone else wants to, here is what we need investment for</p>
         <ol class="pts">
           <li><span class="n">01</span><span>Expanding the development, marketing and sales teams, and relocating</span></li>
@@ -532,7 +537,7 @@ const intro=$('top'),hl=$('hl'),hr=$('hr'),outro=$('outro'),ol=$('ol'),orr=$('or
 
 /* products grid: all nine */
 const ALL=[
- {t:'Time Keeper',url:'https://time.whytfnot.studio/',img:'tk-painting',gallery:['tk-painting','tk-keychain'],body:`<p>Objects that count the seconds from the moment they are started. The start moment stays yours for generations, so you can send your hello hundreds of years ahead.</p><span class="k">The goal</span><p>Increasing mindfulness.</p><span class="k">How to use it</span><ul><li>Give it to someone as a symbol of an important start: the birth of a child, a new chapter of life, quitting a bad habit.</li><li>Keep it as a personal art object for self-reflection and fighting procrastination.</li><li>Pass it down as a family heirloom.</li><li>Keep an endless life diary on the website, so your relatives can know you hundreds of years from now.</li></ul>`},
+ {t:'Time Keeper',url:'https://time.whytfnot.studio/',img:'tk-painting',gallery:['tk-painting','tk-keychain'],body:`<p>Objects that count the seconds from the moment they are started. The start moment stays yours for generations, so you can send your hello hundreds of years ahead.</p><span class="k">The goal</span><p>Increasing mindfulness.</p><span class="k">How to use it</span><ul><li>Give it to someone as a symbol of an important start: the birth of a child, a new chapter of life, quitting a bad habit.</li><li>Keep it as a personal art object for self-reflection and fighting procrastination.</li><li>Pass it down as a family heirloom.</li><li>Build a visual timeline of your life with photos and videos.</li></ul>`},
  {t:'Video Magnet',img:'vm-camera',gallery:['vm-camera','vm-hand'],body:`<p>A tiny digital device that plays your photos and videos on the fridge. A retro camera or a miniature art frame, with a magnetic mount and USB-C.</p><span class="k">The goal</span><p>Real dopamine in real life.</p><span class="k">How to use it</span><ul><li>Upload your whole trip to a digital magnet and collect your travels.</li><li>Give it to your relatives, so there’s one more thing to talk about over tea.</li></ul>`},
  {t:'Restaurant Pagers',img:'pager-after',gallery:['pager-after|After','pager-before|Before'],wide:1,body:`<span class="k">The goal</span><p>Increasing the efficiency of food service businesses.</p><span class="k">What it does</span><ul><li>Brings you customers and followers.</li><li>Increases the average check, profit, customer base and customer loyalty.</li><li>Shows reels with your promos and just funny videos.</li><li>Looks like a piece of art.</li><li>The system anticipates loss or theft.</li></ul><span class="k">Why</span><p>Because this device has needed an update for a long time.</p>`},
  {t:'Video Painting',img:'vpaint',gallery:['vpaint'],wide:1,body:`<p>A digital painting that shows art by artists from all over the world. Filters from general art to rare works and educational pictures for kids, with settings to rotate different paintings at home. Top artists earn from donations, and their works can be bought right there.</p><span class="k">The goal</span><p>Real art in every home.</p><span class="k">How to use it</span><ul><li>Hang it at home and change the art with your mood.</li><li>Turn on educational art for your kids.</li><li>Support the artists you love and buy their works.</li></ul>`},
@@ -543,6 +548,14 @@ const ALL=[
  {t:'Secret device for improving relationships',secret:1}
 ];
 const cubes=$('cubes');
+/* ad campaign labels (only the five standard ones) travel on to the product site, so it knows which ad brought the visitor.
+   Without a campaign the links stay clean: the studio never replaces the source a product site already has */
+const UTM=(()=>{const o={};try{
+  const q=new URLSearchParams(location.search);for(const k of['source','medium','campaign','content','term']){const v=(q.get('utm_'+k)||'').slice(0,120);if(v&&!v.includes('@'))o['utm_'+k]=v}
+  if(Object.keys(o).length)sessionStorage.setItem('utm',JSON.stringify(o));else return JSON.parse(sessionStorage.getItem('utm')||'{}')
+}catch(e){}return o})();
+const withUtm=url=>{const u=new URL(url);for(const k in UTM)u.searchParams.set(k,UTM[k]);return u.href};
+document.querySelectorAll('.live-products .product-link').forEach(a=>{a.href=withUtm(a.href)});
 let html='';
 for(let r=0;r<3;r++){
   for(let k=0;k<3;k++){const i=r*3+k,p=ALL[i];
@@ -588,7 +601,7 @@ function render(i){
   pm.classList.toggle('no-media',!items.length);
   pmThumbs.innerHTML=items.length>1?items.map((it,k)=>`<button type="button" aria-label="${it.v?'Video':'Photo '+(k+1)}${it.cap?' '+it.cap:''}" aria-pressed="false">${it.v?`<img src="img/${it.v}-poster.webp" alt=""><i class="pm-play" aria-hidden="true"></i>`:`<img class="${FIT.includes(it.src)?'fit':''}" src="img/${it.src}.webp" alt="">`}${it.cap?`<span>${it.cap}</span>`:''}</button>`).join(''):'';
   const pos=ORDER.indexOf(i),prev=ORDER[(pos-1+ORDER.length)%ORDER.length],next=ORDER[(pos+1)%ORDER.length];
-  pmText.innerHTML=`<span class="k">0${i+1} · Line 0${r+1}</span><h3 id="pm-t">${p.t}</h3>${p.url?`<a class="product-link pm-link" href="${p.url}">Explore ${p.t} ↗</a>`:''}<div class="pm-body">${p.body}</div>
+  pmText.innerHTML=`<span class="k">0${i+1} · Line 0${r+1}</span><h3 id="pm-t">${p.t}</h3>${p.url?`<a class="product-link pm-link" href="${withUtm(p.url).replace(/&/g,'&amp;')}">Explore ${p.t} ↗</a>`:''}<div class="pm-body">${p.body}</div>
     <div class="pm-nav"><button type="button" data-go="${prev}">← ${ALL[prev].t}</button><button type="button" data-go="${next}">${ALL[next].t} →</button></div>`;
   if(items.length)setMain(0);else pmMain.replaceChildren();
   pmBox.scrollTop=0;pmText.scrollTop=0;
@@ -623,7 +636,7 @@ pm.addEventListener('click',e=>{
   if(e.target.closest('.pm-x')||e.target.classList.contains('pm-bg')){closePM();return}
   const go=e.target.closest('[data-go]');if(go){openPM(+go.dataset.go);return}
   const th=e.target.closest('.pm-thumbs button');if(th){setMain([...pmThumbs.children].indexOf(th));return}
-  const z=e.target.closest('.pm-zoom');if(z){const im=z.querySelector('img');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.classList.add('on');lbBack=z;pm.inert=true;lb.focus()}
+  const z=e.target.closest('.pm-zoom');if(z)openLB(z)
 });
 addEventListener('keydown',e=>{
   if(pm.hidden||closing)return;
@@ -639,9 +652,19 @@ addEventListener('keydown',e=>{
  pmBox.addEventListener('touchend',e=>{if(y0==null)return;const d=e.changedTouches[0].clientY-y0;pmBox.style.transition='';pmBox.style.transform='';y0=null;if(d>90)closePM()},{passive:true});}
 
 /* lightbox: full-size photo from the window */
-const lb=document.createElement('div');lb.id='lb';lb.tabIndex=-1;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo');lb.innerHTML='<img alt="">';document.body.appendChild(lb);
-let lbBack=null;
-function closeLB(){if(!lb.classList.contains('on'))return;lb.classList.remove('on');pm.inert=false;if(lbBack&&lbBack.isConnected)lbBack.focus({preventScroll:true})}
+const lb=document.createElement('div');lb.id='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo');
+lb.innerHTML='<img alt=""><button type="button" id="lb-x" aria-label="Close photo">×</button>';document.body.appendChild(lb);
+let lbBack=null,lbT=0;
+function openLB(from){
+  const im=from.querySelector('img'),big=lb.querySelector('img');clearTimeout(lbT);big.src=im.src;big.alt=im.alt;
+  lbBack=from;pm.inert=true;lb.hidden=false;lb.inert=false;lb.offsetWidth;lb.classList.add('on');$('lb-x').focus({preventScroll:true});
+}
+/* closed at once for keys and screen readers, removed from the page when the fade ends */
+function closeLB(){
+  if(!lb.classList.contains('on'))return;
+  lb.classList.remove('on');pm.inert=false;if(lbBack&&lbBack.isConnected)lbBack.focus({preventScroll:true});
+  lb.inert=true;clearTimeout(lbT);lbT=setTimeout(()=>{lb.hidden=true},RM?0:300);
+}
 lb.addEventListener('click',closeLB);
 
 /* investment block opens and closes on its heading */
@@ -667,21 +690,20 @@ ckBar.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)r
 $('ck-open').addEventListener('click',()=>{ckBar.hidden=false;if(kbd)ckBar.querySelector('button').focus()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
-  if(a.matches('.product-link')&&h.startsWith('http'))track('product_click',{product:a.textContent.replace(/^Explore |\s*↗$/g,'')});
+  if(a.matches('.product-link')&&h.startsWith('http'))track('product_click',{product:a.textContent.replace(/^Explore |\s*↗$/g,''),place:a.closest('#pm')?'more projects':'main'});
   else if(h.startsWith('mailto:'))track('contact_click',{method:h.includes('subject')?'investor update':'email'});
   else if(h.startsWith('tel:'))track('contact_click',{method:'phone'});
-  else if(a.id==='copy')track('contact_click',{method:'copy email'});
+  else if(a.matches('.copybtn'))track('contact_click',{method:'copy email'});
   else if(a.id==='inv-btn'&&a.getAttribute('aria-expanded')!=='true')track('investments_open');
   else if(a.closest('.cube')&&!a.closest('.off'))track('project_open',{product:a.closest('.cube').querySelector('.nm')?.textContent.trim()});
 },true);
 
-{const copyBtn=$('copy'),mail=$('mail');
-copyBtn.addEventListener('click',()=>{
-  const reset=t=>{copyBtn.textContent=t;setTimeout(()=>copyBtn.textContent='Copy',1600)};
-  const sel=()=>{const r=document.createRange();r.selectNodeContents(mail);const g=getSelection();g.removeAllRanges();g.addRange(r);reset('Selected')};
-  try{navigator.clipboard.writeText(mail.textContent).then(()=>reset('Copied'),sel)}catch(e){sel()}
-});}
-
+document.querySelectorAll('.copybtn').forEach(btn=>{
+  const mail=btn.previousElementSibling;let t=0;btn.setAttribute('aria-live','polite');
+  const say=(text,ms)=>{btn.textContent=text;clearTimeout(t);t=setTimeout(()=>btn.textContent='Copy',ms)};
+  const select=()=>{const r=document.createRange();r.selectNodeContents(mail);const g=getSelection();g.removeAllRanges();g.addRange(r);say('Email selected — copy manually',5000)};
+  btn.addEventListener('click',()=>{try{navigator.clipboard.writeText(mail.textContent).then(()=>say('Copied',1600),select)}catch(e){select()}});
+});
 /* no lonely words, no period at the end */
 function tidy(root){(root||document).querySelectorAll('.ed .copy p:not(.mailrow), .ed .pts li>span:last-child, .tline .t, .pm-body p, .pm-body li').forEach(el=>{
   if(el.dataset.tied)return;el.dataset.tied='1';
