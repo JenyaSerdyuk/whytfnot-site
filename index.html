@@ -282,10 +282,7 @@ section.ed+section.ed{padding-top:0}
   .cube.secret .q{font-size:34px;padding-bottom:22%}
 }
 
-/* the one link of the intro: same place on the curtain and on the dark screen under it */
-.go{position:absolute;left:0;right:0;margin:auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;display:flex;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
-.stage .go{color:#fbfbf9}
-.go:hover,.half .meta a:hover{text-decoration:underline;text-underline-offset:5px}
+.half .meta a:hover{text-decoration:underline;text-underline-offset:5px}
 
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -342,7 +339,6 @@ html:not(.motion) .stage,html:not(.motion) .half.l{position:relative;inset:auto;
 html:not(.motion) .stage{background:var(--ink);min-height:70vh;min-height:70svh}
 html:not(.motion) #top .half.l{order:-1}
 html:not(.motion) .half.r{display:none}
-html:not(.motion) .stage .go{display:none}
 html:not(.motion) #nav{opacity:1;visibility:visible;transform:none}
 html:not(.motion) #cur{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important}}
@@ -370,17 +366,14 @@ html:not(.motion) #cur{display:none}
     <div class="stage">
       <p class="main">A startup studio focused on <em><span id="egg">unusual</span> products</em> that make life statistically&nbsp;better</p>
       <p class="egg" aria-hidden="true">Yes, we make all kinds of <em>weird&nbsp;shit</em></p>
-      <a class="go" href="#products">Explore products ↓</a>
     </div>
     <div class="half l" id="hl">
       <div class="top"><span class="cap">Startup studio</span></div>
       <div class="wordmark" aria-hidden="true">WHY TF NOT</div>
-      <a class="go" href="#products">Explore products ↓</a>
     </div>
     <div class="half r" id="hr" aria-hidden="true">
       <div class="top"><span class="cap">Startup studio</span></div>
       <div class="wordmark">WHY TF NOT</div>
-      <a class="go" href="#products" tabindex="-1">Explore products ↓</a>
     </div>
   </div>
 </header>
@@ -675,7 +668,6 @@ $('ck-open').addEventListener('click',()=>{ckBar.hidden=false;if(kbd)ckBar.query
 document.addEventListener('click',e=>{
   const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
   if(a.matches('.product-link')&&h.startsWith('http'))track('product_click',{product:a.textContent.replace(/^Explore |\s*↗$/g,'')});
-  else if(a.matches('.go'))track('explore_click');
   else if(h.startsWith('mailto:'))track('contact_click',{method:h.includes('subject')?'investor update':'email'});
   else if(h.startsWith('tel:'))track('contact_click',{method:'phone'});
   else if(a.id==='copy')track('contact_click',{method:'copy email'});
@@ -947,7 +939,6 @@ function engineTick(now){
 /* scene visuals: transform/opacity only, styles written only on change */
 const iStage=intro.querySelector('.stage'),oPhrase=outro.querySelector('.stage p');
 const iCaps=[...intro.querySelectorAll('.half .top .cap')],oCaps=[...outro.querySelectorAll('.half .cap')];
-const iGo=[...intro.querySelectorAll('.half .go')],sGo=iStage.querySelector('.go');
 const memo=new WeakMap();
 const put=(el,prop,v)=>{let m=memo.get(el);if(!m){m={};memo.set(el,m)}if(m[prop]!==v){m[prop]=v;el.style[prop]=v}};
 const INK='#0b0b0c',PAPER='#fbfbf9';
@@ -962,7 +953,6 @@ function draw(){
      put(hl,'transform',tx(-s*(m.x+24)));put(hr,'transform',tx(s*(m.w-m.x+24)))}
     const capI=(1-clamp(s/.07)).toFixed(3);iCaps.forEach(c=>put(c,'opacity',capI));
     put(hl,'visibility',s<1?'visible':'hidden');put(hr,'visibility',s<1?'visible':'hidden');
-    iGo.forEach(c=>put(c,'visibility',s<.02?'visible':'hidden'));put(sGo,'visibility',s>=.02&&lv<.7?'visible':'hidden');
     put(iStage,'opacity',(1-clamp(lv/.7)).toFixed(3));put(iStage,'transform',`scale(${(1+.06*lv).toFixed(4)})`);
     put(intro,'background',s<.5?PAPER:INK);
     /* outro: phrase appears as the dark screen arrives (0.96 → 1), then the curtain closes on the same seam */
