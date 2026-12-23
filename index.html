@@ -42,6 +42,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElem
 html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
 body{overscroll-behavior:none}
 body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.6;overflow-x:hidden;overflow-x:clip}
+/* iPhone Safari paints its status bar and address bar from the page background and from fixed blocks at the screen edges: while a dark scene fills the screen, both are dark too */
+.dark body{background:var(--ink)}
+.edge{display:none;position:fixed;left:0;right:0;top:0;height:6px;background:var(--ink);pointer-events:none;z-index:1}
+.edge+.edge{top:auto;bottom:0}
+.dark .edge{display:block}
 ::selection{background:var(--ink);color:var(--paper)}
 a{color:inherit}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -350,6 +355,7 @@ html:not(.motion) #cur{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important}}
 </style>
 </head><body>
+<i class="edge" aria-hidden="true"></i><i class="edge" aria-hidden="true"></i>
 
 <div id="cur" aria-hidden="true"></div>
 <nav class="nav" id="nav" aria-label="Main">
@@ -967,6 +973,7 @@ const put=(el,prop,v)=>{let m=memo.get(el);if(!m){m={};memo.set(el,m)}if(m[prop]
 const INK='#0b0b0c',PAPER='#fbfbf9';
 /* curtain shift snapped to whole device pixels; closed = exactly no transform, so the seam never shows */
 const tx=v=>{const d=devicePixelRatio||1,r=Math.round(v*d)/d;return Math.abs(r)<1?'none':`translate3d(${r}px,0,0)`};
+let isDark=false;
 function draw(){
   const y=scrollY;
   if(ENGINE){
@@ -986,6 +993,9 @@ function draw(){
      put(ol,'transform',tx(-(1-c)*(m.x+24)));put(orr,'transform',tx((1-c)*(m.w-m.x+24)))}
     const capO=clamp((c-.93)/.07);oCaps.forEach(e=>{put(e,'opacity',capO.toFixed(3));put(e,'visibility',capO>.5?'visible':'hidden')});
     put(outro,'background',c<.5?INK:PAPER);
+    /* only while the dark scene covers the whole screen and the curtain is fully open */
+    const dark=(s===1&&y<=G.iT+G.iR+1)||(cover>.995&&c===0);
+    if(dark!==isDark){isDark=dark;document.documentElement.classList.toggle('dark',dark)}
   }
   /* header: slides in once the intro has left half of the screen, leaves when the dark screen reaches it */
   nav.classList.toggle('on',G.iT+G.iH-y<G.vh*.5&&G.oT-y>G.navH);
