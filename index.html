@@ -313,6 +313,18 @@ section.ed+section.ed{padding-top:0}
 .cube[data-i="1"] .plus{color:var(--ink)}
 .pm-main.fit{background:#eae8e7}
 
+/* cookie strip: lives with the header, so it never covers the intro, the finale or an open product */
+.ck{position:fixed;inset:auto 0 0;z-index:49;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;padding:10px clamp(16px,1.6vw,28px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.ck[hidden]{display:none}
+.nav.on+.ck{opacity:1;visibility:visible;transition-delay:0s}
+.ck p{margin:0;text-wrap:balance;font-family:var(--sans);font-size:15px;line-height:1.4;color:#2a2a2a}
+.ck div{display:flex;gap:10px;flex:none}
+.ck button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 18px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:999px;font-family:var(--sans);font-size:15px;line-height:1.2;color:var(--ink);text-align:center}
+.ck button:focus-visible,.lnk:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lnk{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.ck{flex-direction:column;align-items:stretch}.ck div button{flex:1 1 0;padding:0 8px}}
+html:has(.nav.on+.ck:not([hidden])){scroll-padding-bottom:130px}
+
 /* controls: final sizes, after the all:unset resets above */
 .pm-x{width:44px;height:44px}
 .pm-nav button{box-sizing:border-box;min-height:44px;min-width:0;display:flex;align-items:center;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
@@ -333,7 +345,7 @@ html:not(.motion) .half.r{display:none}
 html:not(.motion) .stage .go{display:none}
 html:not(.motion) #nav{opacity:1;visibility:visible;transform:none}
 html:not(.motion) #cur{display:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important}}
 </style>
 </head><body>
 
@@ -346,6 +358,10 @@ html:not(.motion) #cur{display:none}
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
+<div class="ck" id="ck" role="region" aria-label="Cookies" hidden>
+  <p>We use cookies to see how people use this site</p>
+  <div><button type="button" data-ck="no">Necessary only</button><button type="button" data-ck="all">Accept</button></div>
+</div>
 
 <!-- INTRO -->
 <header class="split" id="top">
@@ -487,7 +503,7 @@ html:not(.motion) #cur{display:none}
         <p class="mailrow"><a class="mail" id="mail" href="mailto:hey@whytfnot.studio">hey@whytfnot.studio</a><button class="copybtn" id="copy" type="button">Copy</button></p>
         <p class="s">Investors, partners and people who want to build with us</p>
         <p class="s">WHYTFNOT LLC · 525 Randall Ave Ste 100, Cheyenne, WY 82001, USA<br><a href="tel:+13073460756" style="white-space:nowrap">+1 (307) 346-0756</a></p>
-        <p class="s"><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a> · <a href="/support">Support</a></p>
+        <p class="s"><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a> · <a href="/support">Support</a> · <button type="button" class="lnk" id="ck-open">Cookies</button></p>
       </div>
     </div>
   </section>
@@ -522,7 +538,7 @@ const intro=$('top'),hl=$('hl'),hr=$('hr'),outro=$('outro'),ol=$('ol'),orr=$('or
 
 /* products grid: all nine */
 const ALL=[
- {t:'Time Keeper',url:'https://time.whytfnot.studio/',img:'tk-painting',gallery:['tk-painting','tk-keychain'],body:`<p>Objects that count the seconds from the moment they are started. The start moment is recorded on the blockchain forever and stays yours for generations, so you can send your hello hundreds of years ahead.</p><span class="k">The goal</span><p>Increasing mindfulness.</p><span class="k">How to use it</span><ul><li>Give it to someone as a symbol of an important start: the birth of a child, a new chapter of life, quitting a bad habit.</li><li>Keep it as a personal art object for self-reflection and fighting procrastination.</li><li>Pass it down as a family heirloom.</li><li>Keep an endless life diary on the website, so your relatives can know you hundreds of years from now.</li></ul>`},
+ {t:'Time Keeper',url:'https://time.whytfnot.studio/',img:'tk-painting',gallery:['tk-painting','tk-keychain'],body:`<p>Objects that count the seconds from the moment they are started. The start moment stays yours for generations, so you can send your hello hundreds of years ahead.</p><span class="k">The goal</span><p>Increasing mindfulness.</p><span class="k">How to use it</span><ul><li>Give it to someone as a symbol of an important start: the birth of a child, a new chapter of life, quitting a bad habit.</li><li>Keep it as a personal art object for self-reflection and fighting procrastination.</li><li>Pass it down as a family heirloom.</li><li>Keep an endless life diary on the website, so your relatives can know you hundreds of years from now.</li></ul>`},
  {t:'Video Magnet',img:'vm-camera',gallery:['vm-camera','vm-hand'],body:`<p>A tiny digital device that plays your photos and videos on the fridge. A retro camera or a miniature art frame, with a magnetic mount and USB-C.</p><span class="k">The goal</span><p>Real dopamine in real life.</p><span class="k">How to use it</span><ul><li>Upload your whole trip to a digital magnet and collect your travels.</li><li>Give it to your relatives, so there’s one more thing to talk about over tea.</li></ul>`},
  {t:'Restaurant Pagers',img:'pager-after',gallery:['pager-after|After','pager-before|Before'],wide:1,body:`<span class="k">The goal</span><p>Increasing the efficiency of food service businesses.</p><span class="k">What it does</span><ul><li>Brings you customers and followers.</li><li>Increases the average check, profit, customer base and customer loyalty.</li><li>Shows reels with your promos and just funny videos.</li><li>Looks like a piece of art.</li><li>The system anticipates loss or theft.</li></ul><span class="k">Why</span><p>Because this device has needed an update for a long time.</p>`},
  {t:'Video Painting',img:'vpaint',gallery:['vpaint'],wide:1,body:`<p>A digital painting that shows art by artists from all over the world. Filters from general art to rare works and educational pictures for kids, with settings to rotate different paintings at home. Top artists earn from donations, and their works can be bought right there.</p><span class="k">The goal</span><p>Real art in every home.</p><span class="k">How to use it</span><ul><li>Hang it at home and change the art with your mood.</li><li>Turn on educational art for your kids.</li><li>Support the artists you love and buy their works.</li></ul>`},
@@ -586,7 +602,7 @@ function render(i){
 }
 const coarse=matchMedia('(pointer:coarse)').matches;
 let kbd=false;addEventListener('keydown',()=>kbd=true,true);addEventListener('pointerdown',()=>kbd=false,true);
-const PAGE=[nav,intro,document.querySelector('main'),outro];
+const PAGE=[nav,$('ck'),intro,document.querySelector('main'),outro];
 let closing=false,closeT=0,openF=0; /* closing: still fading out, but already takes no keys, focus or gestures */
 function openPM(i){
   if(pm.hidden||closing){clearTimeout(closeT);closing=false;pm.inert=false;pmBox.style.transition=pmBox.style.transform='';lastFocus=cubes.querySelector(`.cube[data-i="${i}"] button`);pm.hidden=false;document.body.classList.add('modal-on');PAGE.forEach(e=>e.inert=true);
@@ -638,6 +654,34 @@ lb.addEventListener('click',closeLB);
 {const btn=$('inv-btn'),body=$('inv-body');if(btn&&body){body.inert=true;
   btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',on);body.classList.toggle('open',on);body.inert=!on;if(on)requestAnimationFrame(()=>tidy(body))})}}
 /* copy email */
+/* Google Analytics (account WHY TF NOT, property WHY TF NOT Studio): nothing loads or is sent before "Accept", and only on the live address.
+   "Necessary only" stops it and removes its cookies. Events carry only names of products and buttons */
+const GA='G-6E4DK643PF',LIVE=/^(www\.)?whytfnot\.studio$/.test(location.hostname),ckBar=$('ck');
+let consent=null;try{consent=localStorage.getItem('wtn-cookies')}catch(e){}
+function gtag(){dataLayer.push(arguments)}
+const track=(name,data)=>{if(LIVE&&consent==='all'&&window.dataLayer)gtag('event',name,data||{})};
+function applyConsent(){
+  if(!LIVE)return;
+  window['ga-disable-'+GA]=consent!=='all';
+  if(consent!=='all'){document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(/^_ga/.test(n))for(const d of['',';domain=.whytfnot.studio'])document.cookie=n+'=;max-age=0;path=/'+d});return}
+  if(window.dataLayer)return;
+  window.dataLayer=[];gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'whytfnot.studio'});
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);
+}
+ckBar.hidden=consent==='all'||consent==='no';applyConsent();
+ckBar.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;consent=b.dataset.ck;try{localStorage.setItem('wtn-cookies',consent)}catch(_){}ckBar.hidden=true;applyConsent()});
+$('ck-open').addEventListener('click',()=>{ckBar.hidden=false;if(kbd)ckBar.querySelector('button').focus()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
+  if(a.matches('.product-link')&&h.startsWith('http'))track('product_click',{product:a.textContent.replace(/^Explore |\s*↗$/g,'')});
+  else if(a.matches('.go'))track('explore_click');
+  else if(h.startsWith('mailto:'))track('contact_click',{method:h.includes('subject')?'investor update':'email'});
+  else if(h.startsWith('tel:'))track('contact_click',{method:'phone'});
+  else if(a.id==='copy')track('contact_click',{method:'copy email'});
+  else if(a.id==='inv-btn'&&a.getAttribute('aria-expanded')!=='true')track('investments_open');
+  else if(a.closest('.cube')&&!a.closest('.off'))track('project_open',{product:a.closest('.cube').querySelector('.nm')?.textContent.trim()});
+},true);
+
 {const copyBtn=$('copy'),mail=$('mail');
 copyBtn.addEventListener('click',()=>{
   const reset=t=>{copyBtn.textContent=t;setTimeout(()=>copyBtn.textContent='Copy',1600)};
