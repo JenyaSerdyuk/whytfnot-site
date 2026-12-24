@@ -354,7 +354,11 @@ html:not(.motion) #nav{opacity:1;visibility:visible;transform:none}
 html:not(.motion) #cur{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important}}
 </style>
-</head><body>
+<script>/* test branch only: variants of the bars */
+(()=>{const v=+(new URLSearchParams(location.search).get('v')||0),d=document.documentElement;const E='.edge{height:64px!important;pointer-events:auto!important}',N='.edge{display:none!important}';
+const css={0:'',1:N,2:E,3:E+'.dark body{background:#fff!important}',4:N+'html.dark{background:#0b0b0c}',5:'.edge{pointer-events:auto!important}',6:E+'.edge{z-index:60!important}',7:N,8:E}[v]||'';
+const st=document.createElement('style');st.textContent=css+'main>*:nth-child(n+3){display:none!important}';document.head.append(st);
+if(v===7||v===8)new MutationObserver(()=>{setTimeout(()=>{const y=scrollY;scrollTo(0,y+2);requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)))},700)}).observe(d,{attributes:true,attributeFilter:['class']})})()</script></head><body>
 <i class="edge" aria-hidden="true"></i><i class="edge" aria-hidden="true"></i>
 
 <div id="cur" aria-hidden="true"></div>

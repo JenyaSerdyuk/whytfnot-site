@@ -7,13 +7,12 @@ permissions:
   contents: write
 jobs:
   iphone:
-    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-26]}}
+    strategy: {fail-fast: false, matrix: {os: [macos-15]}}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - run: mkdir old && git show 9acd975:index.html > old/index.html
       - run: npm install -g appium@2 && appium driver install xcuitest@7
       - run: python3 -m venv /tmp/v && /tmp/v/bin/pip install Appium-Python-Client
       - run: |

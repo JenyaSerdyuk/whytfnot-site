@@ -24,15 +24,12 @@ for want,pages in(('iPhone 17 Pro',('','old/')),):
         def pic(t):sh('xcrun','simctl','io',u,'screenshot','--type=jpeg',f'{OUT}/{t}.jpg')
         def swipe(up=True):
             a,b=(H*.68,H*.30) if up else (H*.32,H*.70)
-            d.execute_script('mobile: dragFromToWithVelocity',{'fromX':W/2,'fromY':a,'toX':W/2,'toY':b,'pressDuration':.02,'holdDuration':.02,'velocity':1400});time.sleep(3.2)
-        for p in pages:
-            n=p.strip('/') or 'new';sh('xcrun','simctl','openurl',u,'http://localhost:8123/'+p+f'?t={int(time.time())}');time.sleep(14);pic(n+'_00')
-            for k in range(1,19):swipe();pic(f'{n}_{k:02d}')
-            for k in range(19,23):swipe(False);pic(f'{n}_{k:02d}u')
-            say(n,'done')
-        # turned on its side, at the start and one swipe later
-        d.orientation='LANDSCAPE';time.sleep(3);W,H=H,W;sh('xcrun','simctl','openurl',u,f'http://localhost:8123/?s={int(time.time())}');time.sleep(12);pic('side_00')
-        for k in range(1,20):swipe();pic(f'side_{k:02d}')
+            d.execute_script('mobile: dragFromToWithVelocity',{'fromX':W/2,'fromY':a,'toX':W/2,'toY':b,'pressDuration':.02,'holdDuration':.02,'velocity':1400});time.sleep(2.8)
+        for vv in range(9):
+            sh('xcrun','simctl','openurl',u,f'http://localhost:8123/?v={vv}&t={int(time.time())}');time.sleep(9);pic(f'v{vv}_0')
+            for k in range(1,7):swipe();pic(f'v{vv}_{k}')
+            for k in range(7,10):swipe(False);pic(f'v{vv}_{k}u')
+            say(vv,'done')
     except Exception:say(traceback.format_exc()[-1500:]);pic('stopped')
     try:d.quit()
     except Exception:pass
