@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <!-- the test version stays out of search, remove at launch -->
+    <meta name="robots" content="noindex" />
+    <title>hey fyouuu</title>
+    <meta
+      name="claude:search"
+      content="A public wall of short hellos for the future, in the look of a Windows 98 desktop. A person adds a photo of themselves, a title, a letter and a guess about life in some years, which can’t be changed later, picks a country, and it joins a shared wall after a check for dirt. The main window is one big wall you can drag and zoom: each hello is a small square, the earliest are in the middle, more likes make a bigger picture, up to one million squares, like the Million Dollar Homepage. One press on a square shows a small card, two presses zoom in. Other windows: a world map with countries, and a list of the 100 most liked letters."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-v="wall">
+    <div id="desk">
+      <div id="icons" role="navigation" aria-label="Desktop">
+        <a href="#wall"><img data-i="wall" alt="" /><span>Wall</span></a>
+        <a href="#map"><img data-i="map" alt="" /><span>Map</span></a>
+        <a href="#new"><img data-i="new" alt="" /><span>Leave a hello</span></a>
+        <a href="#invites"><img data-i="inv" alt="" /><span>My invites</span></a>
+        <a href="#share"><img data-i="share" alt="" /><span>Share</span></a>
+        <a href="#help"><img data-i="help" alt="" /><span>How it works</span></a>
+        <a href="https://whytfnot.studio/?utm_source=heyfyouuu" target="_blank" rel="noopener"
+          ><img data-i="lab" alt="" /><span>whytfnot</span></a
+        >
+      </div>
+
+      <div id="app" class="win">
+        <div class="bar" role="region" aria-label="Window">
+          <img class="ic" data-i="hey" alt="" /><span id="wt">Wall</span>
+          <button id="bhelp" type="button" aria-label="How it works"><span aria-hidden="true">?</span></button>
+          <button id="bmin" type="button" aria-label="Minimize">
+            <svg viewBox="0 0 9 9"><path d="M1 8h6" /></svg>
+          </button>
+          <button id="bmax" type="button" aria-label="Maximize">
+            <svg viewBox="0 0 9 9"><path d="M.5 1h8v7.500h-8zM.5 2h8" /></svg>
+          </button>
+          <button id="bx" class="x" type="button" aria-label="Close">
+            <svg viewBox="0 0 9 9"><path d="M1 1l7 7M8 1L1 8" /></svg>
+          </button>
+        </div>
+        <header>
+          <div class="name">
+            <h1 class="fit" id="t1" data-l>hey fyouuu</h1>
+            <p class="fit" id="t2">
+              <span id="t3" data-l>f is for future. leave a photo</span>
+              <span id="t4" data-l>and a few words for the next generations</span>
+            </p>
+          </div>
+          <div class="act">
+            <dl id="cnt">
+              <div>
+                <dt>Hellos</dt>
+                <dd id="c1">0</dd>
+              </div>
+              <div>
+                <dt>Left</dt>
+                <dd id="c2">1,000,000</dd>
+              </div>
+            </dl>
+            <button class="big" id="open" type="button">Leave a hello</button>
+          </div>
+        </header>
+        <main>
+          <section id="vwall" aria-label="Wall">
+            <div id="stage">
+              <canvas
+                id="wall"
+                tabindex="0"
+                role="img"
+                aria-label="The wall. Each square is one hello, the first ones are in the middle, the most liked ones are bigger. Arrow keys move, plus and minus zoom, Enter chooses the middle square, press twice to come closer"
+              ></canvas>
+              <div id="wtip" hidden></div>
+              <div class="zoom">
+                <button id="win" type="button" aria-label="Zoom in">
+                  <svg viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" /></svg>
+                </button>
+                <button id="wout" type="button" aria-label="Zoom out">
+                  <svg viewBox="0 0 18 18"><path d="M1 9h16" /></svg>
+                </button>
+                <button id="wfit" type="button" aria-label="Show the whole wall">
+                  <svg viewBox="0 0 18 18"><path d="M2 7V2h5M11 2h5v5M16 11v5h-5M7 16H2v-5" /></svg>
+                </button>
+                <button id="rnd" type="button">Random</button>
+              </div>
+              <label id="scale" title="Scale"
+                ><input id="sc" type="range" min="0" max="1000" step="1" value="0" aria-label="Scale" /><span id="scx"
+                  >1x</span
+                ></label
+              >
+              <div id="side" class="win" role="group" aria-label="Chosen square" hidden>
+                <div class="bar">
+                  <span id="pno2"></span
+                  ><button class="x" id="pno" type="button" aria-label="Close">
+                    <svg viewBox="0 0 9 9"><path d="M1 1l7 7M8 1L1 8" /></svg>
+                  </button>
+                </div>
+                <div class="bd">
+                  <img id="pimg" alt="" />
+                  <div>
+                    <p id="pti"></p>
+                    <p id="ptx"></p>
+                    <p id="pgs"></p>
+                    <p id="pwh"></p>
+                    <button id="pnb" class="lnk" type="button"></button
+                    ><button class="big" id="pgo" type="button">Leave a hello</button>
+                  </div>
+                </div>
+                <div class="acts" id="pact">
+                  <button class="like" id="plike" type="button"></button
+                  ><button class="big" id="pnext" type="button">Next</button
+                  ><button class="line" id="prep" type="button">Report</button
+                  ><button class="line" id="pshare" type="button">Share</button
+                  ><button class="line" id="ppap" type="button">On paper, $5</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div id="vmap" hidden>
+            <section aria-label="World map" class="mapw">
+              <div id="map">
+                <svg id="svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                <div id="pins"></div>
+                <div id="tip" hidden></div>
+                <div class="zoom">
+                  <button id="zin" type="button" aria-label="Zoom in">
+                    <svg viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" /></svg>
+                  </button>
+                  <button id="zout" type="button" aria-label="Zoom out">
+                    <svg viewBox="0 0 18 18"><path d="M1 9h16" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="pick">
+                <button id="mix" type="button" class="on">All mixed</button>
+                <select id="country" aria-label="Choose a country"></select>
+              </div>
+              <div id="warbox" class="win" role="group" aria-label="Battle of countries">
+                <div class="bar"><img class="ic" data-i="top" alt="" /><span>Battle of countries</span></div>
+                <div id="war"></div>
+                <button class="big" id="wall5" type="button">Show all</button>
+              </div>
+            </section>
+            <section aria-label="Hellos">
+              <div id="feed"></div>
+              <div id="none" hidden>
+                <p id="nonet"></p>
+                <button class="big" id="first" type="button">Leave the first one</button>
+              </div>
+              <button class="big" id="more" type="button" hidden>Show more</button>
+            </section>
+          </div>
+
+          <section id="vtop" aria-label="Top" hidden>
+            <div class="tabs" id="per" role="tablist" aria-label="Time">
+              <button type="button" role="tab" data-p="day">Today</button
+              ><button type="button" role="tab" data-p="week">Week</button
+              ><button type="button" role="tab" data-p="month">Month</button
+              ><button type="button" role="tab" data-p="all">All time</button>
+            </div>
+            <div id="tframe">
+              <p id="tnone" hidden></p>
+              <div id="toplist"><div id="best"></div></div>
+            </div>
+          </section>
+        </main>
+        <div class="sb" role="region" aria-label="Status">
+          <div class="try" id="try"></div>
+          <div class="try tz">
+            <button id="tout" type="button">Smaller</button><button id="tin" type="button">Bigger</button>
+          </div>
+          <div id="state">
+            <span id="msg" role="status"></span><button id="again" type="button" hidden>Try again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="menu" class="win" role="navigation" aria-label="Start" hidden>
+      <div class="sd" aria-hidden="true">hey fyouuu</div>
+      <ul>
+        <li>
+          <a href="#new"><img data-i="new" alt="" />Leave a hello</a>
+        </li>
+        <li>
+          <a href="#random"><img data-i="rnd" alt="" />Random person</a>
+        </li>
+        <li>
+          <a href="#map"><img data-i="map" alt="" />Battle of countries</a>
+        </li>
+        <li>
+          <a href="#invites"><img data-i="inv" alt="" />My invites</a>
+        </li>
+        <li>
+          <a href="#share"><img data-i="share" alt="" />Share</a>
+        </li>
+        <li>
+          <a href="#paper"><img data-i="mail" alt="" />Letter on paper, $5</a>
+        </li>
+        <li>
+          <a href="#help"><img data-i="help" alt="" />How it works</a>
+        </li>
+        <li>
+          <a href="https://whytfnot.studio/?utm_source=heyfyouuu" target="_blank" rel="noopener"
+            ><img data-i="lab" alt="" />whytfnot</a
+          >
+        </li>
+        <li class="sep">
+          <a href="#off"><img data-i="off" alt="" />Log off</a>
+        </li>
+        <li>
+          <a href="#shut"><img data-i="shut" alt="" />Shut down</a>
+        </li>
+      </ul>
+    </div>
+    <footer>
+      <button id="start" type="button" aria-expanded="false" aria-controls="menu" aria-label="Start">
+        <img class="ic" data-i="hey" alt="" /><span>Start</span>
+      </button>
+      <nav aria-label="Pages">
+        <a href="#wall"><img class="ic" data-i="wall" alt="" /><span>Wall</span></a
+        ><a href="#map"><img class="ic" data-i="map" alt="" /><span>Map</span></a
+        ><a href="#top"><img class="ic" data-i="top" alt="" /><span>Top 100</span></a>
+      </nav>
+      <div class="tray">
+        <a href="https://whytfnot.studio/?utm_source=heyfyouuu" target="_blank" rel="noopener">by whytfnot</a
+        ><span id="clock"></span>
+      </div>
+    </footer>
+
+    <dialog id="see" class="win" aria-label="Hello">
+      <div class="bar">
+        <img class="ic" data-i="new" alt="" /><span id="sno">Letter</span
+        ><button class="x" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 9 9"><path d="M1 1l7 7M8 1L1 8" /></svg>
+        </button>
+      </div>
+      <div class="two">
+        <img id="simg" alt="" />
+        <div class="side">
+          <div class="paper">
+            <p id="sti"></p>
+            <p id="stx"></p>
+            <p id="sgs"></p>
+            <p id="swh"></p>
+          </div>
+          <p id="sst" role="status"></p>
+          <div class="acts">
+            <button class="like" id="slike" type="button"></button>
+            <button class="big" id="next" type="button">Next hello</button>
+            <button class="line" id="report" type="button">Report</button>
+            <button class="line" id="del" type="button">Delete</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="compose" class="win" aria-label="Leave a hello">
+      <div class="bar">
+        <img class="ic" data-i="new" alt="" /><span>Leave a hello</span
+        ><button class="x" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 9 9"><path d="M1 1l7 7M8 1L1 8" /></svg>
+        </button>
+      </div>
+      <form class="two" id="form" novalidate>
+        <div id="drop">
+          <span id="dropt">Add your photo</span><img id="prev" alt="Your photo" hidden /><input
+            id="file"
+            type="file"
+            accept="image/*"
+            aria-label="Add your photo"
+          />
+        </div>
+        <div class="side">
+          <input
+            type="text"
+            id="title"
+            autocomplete="off"
+            placeholder="Title of your letter"
+            aria-label="Title of your letter"
+          />
+          <textarea id="text" placeholder="Your letter" aria-label="Your letter"></textarea>
+          <div class="cnt"><span>Clean and kind, no links</span><span id="left">120</span></div>
+          <div class="guess">
+            <label for="years">I think in</label
+            ><input
+              type="text"
+              id="years"
+              inputmode="numeric"
+              autocomplete="off"
+              value="50"
+              aria-label="How many years"
+            /><label for="guess">years</label>
+          </div>
+          <input
+            type="text"
+            id="guess"
+            autocomplete="off"
+            placeholder="life will be like this"
+            aria-label="What life will be like"
+          />
+          <div class="duo">
+            <input type="text" id="name" autocomplete="given-name" placeholder="Name" aria-label="Your name" /><input
+              type="text"
+              id="age"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Age"
+              aria-label="Your age"
+            /><select id="cc" aria-label="Your country"></select>
+          </div>
+          <p id="err" class="ok" role="status">Once sent, it can’t be changed</p>
+          <button class="big" id="send" type="button">Send to the future</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="gate" class="win" aria-label="Come in with an invite">
+      <div class="bar"><img class="ic" data-i="inv" alt="" /><span>By invite only</span></div>
+      <form id="gform" class="gin" novalidate>
+        <div class="name">
+          <p data-l>hey fyouuu</p>
+          <p data-l>f is for future. leave a photo</p>
+          <p data-l>and a few words for the next generations</p>
+        </div>
+        <input
+          type="text"
+          id="gin"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          placeholder="Your invite code"
+          aria-label="Your invite code"
+        />
+        <p id="gmsg" role="status"></p>
+        <div class="acts">
+          <button class="line" id="gtest" type="button">Use a test code</button
+          ><button class="big" id="ggo" type="button">Come in</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="film" class="win" aria-label="Sending">
+      <div class="bar"><img class="ic" data-i="new" alt="" /><span>Sending</span></div>
+      <div class="fl">
+        <div class="yrs"><span id="fnow"></span><span id="fthen"></span></div>
+        <div class="road"><img id="fph" alt="" /></div>
+        <p id="fy" role="status"></p>
+        <div class="prog"><i id="fbar"></i></div>
+        <button class="big" id="fskip" type="button">Skip</button>
+      </div>
+    </dialog>
+    <div id="cine" hidden><span id="cinet"></span></div>
+
+    <dialog id="ticket" class="win" aria-label="Your square">
+      <div class="bar">
+        <img class="ic" data-i="hey" alt="" /><span>You are on the wall</span
+        ><button class="x" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 9 9"><path d="M1 1l7 7M8 1L1 8" /></svg>
+        </button>
+      </div>
+      <div class="two tk">
+        <img id="tph" alt="" />
+        <div class="side">
+          <div class="paper">
+            <p id="tno"></p>
+            <p id="tgold">A gold number. Its frame stays forever</p>
+            <p id="tnb"></p>
+            <p id="tcc"></p>
+            <p id="tdemo"></p>
+          </div>
+          <div class="acts">
+            <button class="big" id="tshare" type="button">Share</button
+            ><button class="big" id="tinv" type="button">My 3 invites</button
+            ><button class="line" id="tpap" type="button">On paper, $5</button
+            ><button class="line" id="tsee" type="button">See my square</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="share" class="win" aria-label="Share">
+      <div class="bar">
+        <img class="ic" data-i="share" alt="" /><span>Share</span
+        ><button class="x" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 9 9"><path d="M1 1l7 7M8 1L1 8" /></svg>
+        </button>
+      </div>
+      <div class="two sh">
+        <div class="shp"><img id="shpic" alt="Picture to share" /></div>
+        <div class="side">
+          <div class="acts" id="kinds">
+            <button class="line" data-k="story" type="button">Story</button
+            ><button class="line" data-k="x" type="button">X</button>
+          </div>
+          <div class="paper">
+            <p id="shno"></p>
+            <p>Save the picture, then add it to your story or post</p>
+            <p id="shm" role="status"></p>
+          </div>
+          <button class="big" id="shgo" type="button" hidden>Send to an app</button>
+          <button class="big" id="shsave" type="button">Save the picture</button>
+          <a class="big" id="shx" href="https://x.com/" target="_blank" rel="noopener">Write a post on X</a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="paper" class="win" aria-label="Letter on paper">
+      <div class="bar">
+        <img class="ic" data-i="mail" alt="" /><span>Letter on paper</span
+        ><button class="x" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 9 9"><path d="M1 1l7 7M8 1L1 8" /></svg>
+        </button>
+      </div>
+      <div class="two sh">
+        <div class="shp"><img id="papi" data-k="paper" alt="" /></div>
+        <div class="side">
+          <div class="paper">
+            <p class="tt">Your hello on real paper</p>
+            <p>We print it and mail it to you. Keep it in your memory box and open it when you are old</p>
+            <p id="papx">The letter in the picture is an example</p>
+            <p id="papm" role="status"></p>
+          </div>
+          <button class="big" id="papgo" type="button">Order for $5</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="inv" class="win" aria-label="My invites">
+      <div class="bar">
+        <img class="ic" data-i="inv" alt="" /><span>My invites</span
+        ><button class="x" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 9 9"><path d="M1 1l7 7M8 1L1 8" /></svg>
+        </button>
+      </div>
+      <div class="gin">
+        <p id="invt"></p>
+        <div id="invl"></div>
+        <p id="invm" role="status"></p>
+        <button class="line" id="invagain" type="button" hidden>Try again</button
+        ><button class="big" id="invgo" type="button" hidden>Leave a hello</button>
+      </div>
+    </dialog>
+
+    <dialog id="help" class="win" aria-label="How it works">
+      <div class="bar">
+        <img class="ic" data-i="help" alt="" /><span>How it works</span
+        ><button class="x" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 9 9"><path d="M1 1l7 7M8 1L1 8" /></svg>
+        </button>
+      </div>
+      <div class="hp">
+        <div id="hlist" role="group" aria-label="Topics"></div>
+        <div class="paper" id="hbox">
+          <img id="hpic" alt="" />
+          <p class="tt" id="hti" tabindex="-1"></p>
+          <div id="htx"></div>
+        </div>
+      </div>
+      <div class="hb">
+        <span id="hno"></span><button class="line" id="hback" type="button">Back</button
+        ><button class="big" id="hnext" type="button">Next</button>
+      </div>
+    </dialog>
+
+    <dialog id="blue" aria-label="Shut down" tabindex="-1">
+      <div>
+        <p><span>hey fyouuu</span></p>
+        <p>The future is not ready yet</p>
+        <p>Press any key <i>_</i></p>
+      </div>
+    </dialog>
+
+    <script src="world.js"></script>
+    <script src="examples.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
