@@ -1,0 +1,8 @@
+Xcode 16.4
+Build version 16F6
+
+[('18.5', 'iPhone 16 Pro'), ('18.5', 'iPhone 16 Pro Max'), ('18.5', 'iPhone 16e'), ('18.5', 'iPhone 16'), ('18.5', 'iPhone 16 Plus'), ('18.5', 'iPhone SE (3rd generation)'), ('18.6', 'iPhone 16 Pro'), ('18.6', 'iPhone 16 Pro Max'), ('18.6', 'iPhone 16e'), ('18.6', 'iPhone 16'), ('18.6', 'iPhone 16 Plus'), ('18.6', 'iPhone SE (3rd generation)'), ('26.0', 'iPhone 17 Pro'), ('26.0', 'iPhone 17 Pro Max'), ('26.0', 'iPhone Air'), ('26.0', 'iPhone 17'), ('26.0', 'iPhone 16 Pro'), ('26.0', 'iPhone 16 Pro Max'), ('26.0', 'iPhone 16e'), ('26.0', 'iPhone 16'), ('26.0', 'iPhone 16 Plus'), ('26.0', 'iPhone SE (3rd generation)'), ('26.1', 'iPhone 17 Pro'), ('26.1', 'iPhone 17 Pro Max'), ('26.1', 'iPhone Air'), ('26.1', 'iPhone 17'), ('26.1', 'iPhone 16 Pro'), ('26.1', 'iPhone 16 Pro Max'), ('26.1', 'iPhone 16e'), ('26.1', 'iPhone 16'), ('26.1', 'iPhone 16 Plus'), ('26.1', 'iPhone SE (3rd generation)'), ('26.2', 'iPhone 17 Pro'), ('26.2', 'iPhone 17 Pro Max'), ('26.2', 'iPhone Air'), ('26.2', 'iPhone 17'), ('26.2', 'iPhone 16 Pro'), ('26.2', 'iPhone 16 Pro Max'), ('26.2', 'iPhone 16e'), ('26.2', 'iPhone 16'), ('26.2', 'iPhone 16 Plus'), ('26.2', 'iPhone SE (3rd generation)')]
+===== iPhone 17 Pro Max [26, 2]
+screen 440 956
+new done
+old done
